@@ -1,4 +1,6 @@
 import numpy as np
+from sklearn import metrics
+from matplotlib import pyplot as plt
 from scipy.ndimage import rotate
 from sklearn.datasets import load_digits
 from sklearn.model_selection import cross_val_score, train_test_split, StratifiedKFold
@@ -57,3 +59,8 @@ y_pred = pipe.predict(X_test)
 print(f"Train accuracy: {scores.mean() * 100:.2f}%")
 print(f"Test accuracy:       {accuracy_score(y_test, y_pred) * 100:.2f}%")
 print(classification_report(y_test, y_pred))
+
+cm = metrics.confusion_matrix(y_test, y_pred)
+disp = metrics.ConfusionMatrixDisplay(confusion_matrix=cm)
+disp.plot()
+plt.show()

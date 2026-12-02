@@ -1,6 +1,8 @@
 import numpy as np
+from matplotlib import pyplot as plt
 from scipy.ndimage import rotate
 from sklearn.datasets import load_digits
+from sklearn import metrics
 from sklearn.model_selection import cross_val_score, train_test_split, StratifiedKFold
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
@@ -48,12 +50,17 @@ pipe = Pipeline([
     ('mlpc', MLPClassifier(hidden_layer_sizes=(1024,512), max_iter=700, random_state=43))
 ])
 
-cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-scores = cross_val_score(pipe, X_train_aug, y_train_aug, cv=cv, scoring='accuracy')
+# cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+# scores = cross_val_score(pipe, X_train_aug, y_train_aug, cv=cv, scoring='accuracy')
 
 pipe.fit(X_train_aug, y_train_aug)
 
 y_pred = pipe.predict(X_test)
-print(f"Train accuracy: {scores.mean() * 100:.2f}%")
+print(f"Train accuracy: {pipe.score(X_train_aug, y_train_aug) * 100:.2f}%")
 print(f"Test accuracy:       {accuracy_score(y_test, y_pred) * 100:.2f}%")
 print(classification_report(y_test, y_pred))
+
+cm = metrics.confusion_matrix(y_test, y_pred)
+disp = metrics.ConfusionMatrixDisplay(confusion_matrix=cm)
+disp.plot()
+plt.show()
